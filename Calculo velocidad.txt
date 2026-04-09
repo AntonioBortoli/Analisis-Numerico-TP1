@@ -1,0 +1,39 @@
+Imagine que el sonido de la sirena es un conjunto de ondas que viajan por el aire. El tono (qué tan "agudo" o "grave" suena) depende de qué tan juntas están esas ondas.
+
+### 1. El Efecto Doppler (El fenómeno)
+Cuando la ambulancia se acerca a usted, "atropella" sus propias ondas de sonido, apretándolas. Esto hace que la sirena suene más **aguda**. Cuando se aleja, las ondas se estiran y la sirena suena más **grave**. 
+
+La diferencia entre ese tono agudo (al venir) y el tono grave (al irse) es lo que permite calcular la velocidad. Si la ambulancia va muy rápido, el cambio de tono es muy brusco.
+
+---
+
+### 2. ¿Qué hace la STFT? (La "Película" del sonido) (Transformada de Fourier de Tiempo Corto )
+Un audio es una grabación larga. Si usamos una herramienta normal (FFT a secas), obtendríamos un promedio de todo el ruido mezclado. No sabríamos cuándo pasó la ambulancia.
+
+La **STFT** funciona como una cámara de cine:
+* Divide el audio en "fotogramas" muy cortitos (milisegundos).
+* Analiza cada fotograma por separado.
+* Esto nos permite ver cómo el tono de la sirena va bajando de agudo a grave a medida que el tiempo pasa.
+
+
+
+---
+
+### 3. ¿Qué hace la FFT? (El "Escáner" de cada fotograma) (Transformada Rapida de Fourier)
+Dentro de cada uno de esos "fotogramas" de la película, usamos la **FFT**. Su único trabajo es decirnos qué notas o tonos están sonando en ese instante exacto.
+* En el momento que la ambulancia está más cerca, la FFT nos dará un número alto (ej. 1000 Hz).
+* Cuando ya pasó y se aleja, la FFT nos dará un número más bajo (ej. 800 Hz).
+
+---
+
+### 4. El cálculo de la velocidad
+Una vez que tiene esos dos números (el tono más agudo y el más grave), aplica una comparación simple. 
+
+La lógica es la siguiente:
+1.  **Captura:** Use la STFT para ver el audio como un mapa de calor (Espectrograma).
+2.  **Identificación:** Localice la línea de la sirena y anote la frecuencia máxima ($f_{aguda}$) y la mínima ($f_{grave}$).
+3.  **Cálculo:** Aplique esta relación matemática:
+
+$$Velocidad = 343 \times \left( \frac{f_{aguda} - f_{grave}}{f_{aguda} + f_{grave}} \right)$$
+
+*El número **343** es la velocidad del sonido en el aire. El resultado será la velocidad de la ambulancia en metros por segundo. Multiplíquelo por **3.6** para obtener los **km/h**.*

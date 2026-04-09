@@ -1,0 +1,42 @@
+Resultado script 1:
+----------------------------------------------------------------------------
+Sirena 1 → Fs: 44100 Hz | Duración: 8.00 s | Muestras: 352801
+Sirena 2 → Fs: 44100 Hz | Duración: 8.00 s | Muestras: 352801
+
+*grafico*
+
+SNR Sirena 1: 9.87 dB
+SNR Sirena 2: 9.15 dB
+→ SNR bajo: se recomienda aplicar filtro pasa-banda antes del análisis.
+----------------------------------------------------------------------------
+Fs: Frecuencia de Muestreo: es la cantidad de muestras digitales que se toman de una señal analógica por segundo para convertirla en datos computacionales. Se mide en Hercios (Hz). En este caso el equipo de grabación capturó 44100 puntos de datos por cada segundo de audio.
+
+Gráfico en el Dominio del Tiempo y SNR
+El gráfico representa la Amplitud (eje vertical) frente al Tiempo (eje horizontal).
+
+	Señal: Es la parte del gráfico que corresponde a la sirena (generalmente se observa como ondas con mayor amplitud o patrones rítmicos).
+
+	Ruido: Son las fluctuaciones pequeñas e irregulares que aparecen "encima" de la señal o en los momentos donde no hay sirena.
+
+	SNR (Signal-to-Noise Ratio): Es la proporción entre la potencia de la señal de la sirena y la potencia del ruido de fondo.
+
+		SNR Alto: La sirena se distingue claramente; los picos de la onda son mucho más grandes que el "pelo" o suciedad del ruido.
+
+		SNR Bajo: La señal está enterrada en el ruido; es difícil distinguir visualmente dónde empieza la sirena.
+		
+		En este caso SNR bajo: se recomienda aplicar filtro pasa-banda antes del análisis.
+
+
+Filtro Digital por Convolución
+La convolución es una operación matemática entre dos funciones. En procesamiento de señales, se toma la señal de audio y se "desliza" sobre ella una función pequeña llamada Kernel o Respuesta al Impulso.
+
+	¿Cuándo aplicarlo?
+	Se aplica antes del análisis de frecuencia si el ruido de fondo es tan fuerte que impide identificar claramente las frecuencias de la sirena en la STFT. El filtro "limpia" las frecuencias que no nos interesan.
+
+	Tipo de Filtro y Frecuencias de Corte
+	Para una ambulancia, el filtro más adecuado es el Pasa-Banda (Band-pass).
+	Tipo: Pasa-Banda. Deja pasar solo un rango específico de frecuencias y bloquea las muy bajas (motores, viento) y las muy altas (ruido electrónico).
+	Frecuencias de Corte: Son los límites donde el filtro empieza a actuar.
+		Frecuencia de corte baja ($f_{low}$): Ejemplo, 300 Hz. Elimina ruidos graves.
+		Frecuencia de corte alta ($f_{high}$): Ejemplo, 2000 Hz. Elimina siseos agudos.
+	Determinación: Se observan las frecuencias de la sirena en un espectrograma preliminar. Si la sirena oscila entre 600 Hz y 1200 Hz, las frecuencias de corte deben encerrar ese rango (ej. 500 Hz a 1300 Hz).
