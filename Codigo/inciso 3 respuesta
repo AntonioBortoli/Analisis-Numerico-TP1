@@ -1,0 +1,7 @@
+1. Diferencias respecto al análisis anterior (Sirena 1):
+En el análisis de la Sirena 1 (frecuencia constante), la FFT arrojaba picos claros y definidos. En la Sirena 2 (frecuencia variable, típica de ambulancia que sube y baja el tono), la FFT de ventana larga va a mostrar un espectro "empastado" o "manchado". Vas a ver una banda ancha de frecuencias excitadas en lugar de un pico limpio. Esto ocurre porque la FFT integra todo el tiempo de la señal; te dice qué frecuencias existieron en el audio, pero pierde totalmente la información de cuándo ocurrieron.
+Al usar la ventana corta de 0.5s, el pico se vuelve a definir un poco mejor porque durante ese breve instante la frecuencia no varió tanto, pero a costa de perder resolución frecuencial (la precisión de la FFT depende de la cantidad de muestras).
+
+2. ¿Qué fenómeno impide una medición precisa en esta señal?
+El fenómeno se llama no estacionariedad de la señal.
+La Transformada de Fourier clásica asume que la señal es estacionaria (es decir, que sus componentes frecuenciales no cambian con el tiempo). Como la sirena 2 está barriendo un rango de frecuencias constantemente por su propia naturaleza (además del cambio por el Efecto Doppler de acercarse y alejarse), la FFT no puede separar qué parte del corrimiento de frecuencia corresponde a la velocidad del móvil (Doppler) y qué parte corresponde a la oscilación natural de la sirena.
